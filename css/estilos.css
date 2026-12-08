@@ -80,7 +80,9 @@ details p{color:var(--soft);margin:10px 0 0}
 .contact .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:start}
 .contact p{color:#cfe6f7}
 .info{display:grid;gap:14px;margin-top:22px}
-.info div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
+.info > div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start}
+.info > div > div{display:block;min-width:0;line-height:1.55;overflow-wrap:anywhere}
+.info > div > div > b{display:block;margin-bottom:3px;line-height:1.35}
 .info svg{width:24px;height:24px;margin-top:2px}
 .info b{display:block}
 form{background:#fff;color:#0b1d2c;border-radius:16px;padding:26px;display:grid;gap:14px}
@@ -157,3 +159,9 @@ nav{background:#09273e;box-shadow:0 4px 24px #09273e20}
 .scene figcaption{position:absolute;bottom:10px;right:10px;background:#09273ee8;color:white;font-size:11px;padding:5px 9px;border-radius:5px}
 @media(max-width:600px){.scene img{height:230px;object-fit:cover}}
 .consent{display:flex;align-items:center;gap:10px;font-size:14px;color:#10253a}.consent input{width:20px;height:20px;flex:none}
+
+/* Contact fallback for browsers still using the previous template. */
+.info > div { display:grid !important; grid-template-columns:28px minmax(0,1fr) !important; gap:12px !important; align-items:start !important; }
+.info > div > div { display:block !important; width:auto !important; min-width:0 !important; grid-template-columns:none !important; position:static !important; overflow-wrap:anywhere !important; line-height:1.55 !important; }
+.info > div > div > b { display:block !important; width:auto !important; margin:0 0 4px !important; white-space:normal !important; }
+#contacto { padding-bottom:110px; }
