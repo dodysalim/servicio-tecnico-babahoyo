@@ -1,6 +1,6 @@
 # Servicio Técnico Dody Dueñas · Babahoyo
 
-Sitio comercial responsive, con precios visibles, contacto directo, SEO local, aviso de privacidad y backend de ingesta de solicitudes para Supabase. Las imágenes son ilustrativas, no evidencia de trabajos realizados.
+Sitio comercial responsive, con precios visibles, contacto directo, SEO local, aviso de privacidad y backend de ingesta de solicitudes para Supabase. Las fotos de la sección Trabajos y de las tarjetas de servicio son reales, sin datos de clientes. La portada y el panel de datos son ilustraciones.
 
 El sitio es estático. Los directorios supabase/, docs/ y tests/ contienen infraestructura y documentación sin secretos. GitHub Pages no aplica el archivo _headers; la CSP se declara también en el HTML.
 Ver docs/DESPLIEGUE.md y docs/DATOS_Y_SEGURIDAD.md.
