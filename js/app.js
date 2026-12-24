@@ -3,7 +3,7 @@
  const cfg=window.SITIO, by=id=>document.getElementById(id), form=by("form"), output=by("result"), button=by("submit");
  const clean=s=>s.replace(/[\u0000-\u001f\u007f]/g," ").trim();
  const render=(message,wa)=>{output.replaceChildren();const p=document.createElement("p");p.textContent=message;output.append(p);if(wa){const link=document.createElement("a");link.href="https://wa.me/"+cfg.whatsapp+"?text="+encodeURIComponent(wa);link.textContent="Abrir WhatsApp y confirmar envío →";output.append(link);}};
- document.querySelectorAll("[data-equipo]").forEach(a=>a.addEventListener("click",()=>{by("equipo").value=a.dataset.equipo;}));
+ document.querySelectorAll("[data-equipo]").forEach(a=>a.addEventListener("click",()=>{by("equipo").value=a.dataset.equipo;if(a.dataset.mensaje)by("mensaje").value=a.dataset.mensaje;}));
  let pending=false,last=0,requestId=null,fingerprint="";
  button.textContent=cfg.endpoint?"Enviar solicitud →":"Preparar mensaje de WhatsApp →";
  form.addEventListener("submit",async e=>{

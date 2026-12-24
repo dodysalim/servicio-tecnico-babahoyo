@@ -12,10 +12,11 @@ with sync_playwright() as p:
         page.locator("footer").scroll_into_view_if_needed()
         for image in page.locator("img").all():
             image.scroll_into_view_if_needed()
+            image.evaluate("img=>img.complete||new Promise(r=>{img.onload=img.onerror=r})")
             assert image.evaluate("img=>img.complete && img.naturalWidth>0"),image.get_attribute("src")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         assert page.locator("h1").count()==1
-        page.locator("[data-equipo='Laptop']").click()
+        page.locator("[data-equipo='Laptop']").first.click()
         assert page.locator("#equipo").input_value()=="Laptop"
         page.locator("#nombre").fill("Prueba Técnica")
         page.locator("#telefono").fill("0000000000")
