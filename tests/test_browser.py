@@ -28,7 +28,7 @@ with sync_playwright() as p:
             page.route("https://*.supabase.co/functions/v1/solicitud",lambda route:route.fulfill(status=201,content_type="application/json",body='{"code":"registered"}'))
         page.locator("#submit").click()
         page.locator("#result a").wait_for()
-        assert page.locator("#result a").get_attribute("href").startswith("https://wa.me/593982744895?text=")
+        assert page.locator("#result a").get_attribute("href").startswith("https://wa.me/593997982699?text=")
         assert not errors,errors
         print(size,"PASÓ")
         if size==(1280,900):

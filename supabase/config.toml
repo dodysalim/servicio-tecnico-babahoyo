@@ -1,3 +1,7 @@
 project_id = "servicio-tecnico-babahoyo"
 [functions.solicitud]
 verify_jwt = false
+[functions.asistente]
+verify_jwt = false
+[functions.messenger]
+verify_jwt = false

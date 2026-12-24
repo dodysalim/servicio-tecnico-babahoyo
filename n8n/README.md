@@ -1,5 +1,7 @@
 # Agentes de IA con n8n
 
+> El chat de la web y Messenger ahora funcionan sin n8n, con Claude y ChatGPT, desde las funciones de Supabase (`docs/ASISTENTE_IA.md` y `docs/MESSENGER.md`). Este flujo sigue sirviendo para el aviso por correo de cada solicitud y las llamadas de voz.
+
 `agentes-servicio-tecnico.json` contiene dos agentes:
 
 1. **Solicitudes:** cuando alguien envía el formulario, Claude (`claude-opus-5-6`) calcula la prioridad, resume la falla, sugiere qué llevar y te manda un correo con la respuesta de WhatsApp lista. Si el cliente lo aceptó, programa una llamada de voz.
@@ -17,7 +19,8 @@ No guardes claves en este repositorio: es público. Todas van en las credenciale
 ## 2. Conectar Supabase
 En Database Webhooks crea uno para la tabla `public.solicitudes`, solo evento **Insert**, método POST, con la URL anterior y el encabezado `x-n8n-secreto` con la misma clave. Envía una solicitud de prueba desde la web y confirma que llega el correo.
 
-## 3. Activar el chat
+## 3. Chat de la web (opcional, reemplazado)
+Ya no hace falta: el chat de la página usa la función `asistente`. Si aun así quieres el chat alojado de n8n:
 Pon un límite de gasto en tu cuenta de Anthropic, porque el chat es público. Copia la URL de **Chat de la web** en `chat:""` de `js/config.js` (termina en `/chat`). El enlace aparece solo en la portada.
 
 ## 4. Activar las llamadas
