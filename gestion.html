@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es-EC">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestión privada | Dody Dueñas</title>
+<meta name="description" content="Panel privado del negocio.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src https://puwdbjejjdhcywbykprf.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="theme-color" content="#0a1c2f">
+<link rel="icon" href="img/logo.webp" type="image/webp">
+<link rel="canonical" href="https://dodysalim.github.io/servicio-tecnico-babahoyo/gestion.html">
+<link rel="stylesheet" href="css/gestion.css">
+</head>
+<body>
+<main class="policy"><h1>Gestión privada</h1><p>Panel del propietario del negocio.</p><p class="ac2"><button class="btn" id="abrir">Entrar</button> <a href="./">Volver a la página</a></p></main>
+<dialog id="gestion" aria-label="Gestión privada">
+<div id="barra"><b>DD · Gestión privada</b><button type="button" id="cerrar">Cerrar sesión ×</button></div>
+<p id="aviso" role="status"></p>
+<form id="entrada"><h2>Acceso del propietario</h2><label>Contraseña de la cuenta del negocio<input type="password" id="clave" required autocomplete="current-password"></label><label>Código de autenticación si está activo<input id="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label><button>Entrar</button><button id="recupera" type="button">Crear o recuperar contraseña</button></form>
+<form id="cambio" hidden><h2>Contraseña de Frost</h2><label>Nueva contraseña (mínimo 12 caracteres)<input id="nueva" type="password" autocomplete="new-password" minlength="12" required></label><label>Repetir contraseña<input type="password" autocomplete="new-password" id="repite" required></label><button>Guardar contraseña</button></form>
+<div id="zona" hidden>
+<h2>Actividad del negocio</h2>
+<label>Mes del servicio o gasto · deja vacío para ver todo<input type="month" id="mes"></label>
+<div id="resumen"></div>
+<p>Saldo de cobros menos gastos registrados. Pendientes y recordatorios de todos los meses. Los registros de prueba no suman a los indicadores.</p>
+<h3>Mantenimientos por recordar</h3><div id="avisos"></div>
+<details open><summary>Clientes, visitas y movimientos</summary>
+<form id="registro">
+<label>Nombre o proveedor<input name="nombre" required maxlength="80"></label>
+<label>Teléfono<input name="telefono" type="tel" maxlength="20"></label>
+<label>Sector<input name="sector" maxlength="80"></label>
+<label>Equipo o concepto<input name="equipo" required maxlength="100"></label>
+<label>Estado<select name="estado"><option>Pendiente</option><option>Cliente</option><option>Presupuesto</option><option>Confirmada</option><option>Terminada</option><option>Cancelada</option><option>Gasto</option></select></label>
+<label>Fecha<input type="date" name="fecha" required></label>
+<label>Hora local<input name="hora" type="time" value="08:00" step="3600" required></label>
+<label>Próximo mantenimiento<input type="date" name="proxima"></label>
+<label>Presupuesto USD<input type="number" name="presupuesto" min="0" step=".01" value="0"></label>
+<label>Cobrado USD<input type="number" name="ingreso" min="0" step=".01" value="0"></label>
+<label>Otros gastos USD<input type="number" name="gasto" min="0" step=".01" value="0"></label>
+<label class="ancho">Detalle que aparecerá en el presupuesto<textarea name="detalle"></textarea></label>
+<button type="submit">Guardar registro</button><button type="button" class="nuevo">Nuevo registro</button></form>
+<label>Historial por cliente, teléfono, equipo o estado<input type="search" id="buscar" placeholder="Buscar en el mes seleccionado"></label><button id="actualizar">Actualizar agenda</button><div id="filas"></div></details>
+<details><summary>Galería, reseñas, certificados y promociones</summary><div id="listaWeb"></div>
+<form id="contenido">
+<label>Sección<select name="categoria"><option>Trabajo realizado</option><option>Certificación</option><option>Reseña</option><option>Promoción</option><option>Formas de pago</option><option>Garantía</option><option>Cobertura</option></select></label>
+<label>Título<input name="titulo" maxlength="120" required></label>
+<label class="ancho">Texto público<textarea name="nota" required maxlength="900"></textarea></label>
+<label>Imagen o antes<input name="foto" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<label>Después<input name="despues" type="file" accept="image/jpeg,image/png,image/webp"></label><p id="estadoFoto"></p>
+<label>Publicar hasta<input name="vence" type="date"></label>
+<label class="ancho"><input type="checkbox" name="visible"> Publicar en la web. Tengo autorización y oculté los datos privados.</label>
+<button type="submit">Guardar contenido</button><button type="button" class="nuevo">Nueva publicación</button></form></details>
+</div><div id="impreso"></div></dialog>
+<script src="js/gestion.js"></script>
+</body>
+</html>
