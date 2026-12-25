@@ -26,6 +26,8 @@ with sync_playwright() as p:
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), path
             assert page.locator("h1").count() == 1
         page.goto(url)
+        # preventDefault en fotos
+        assert page.evaluate("!document.querySelector('.cmp img').dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true}))")
         for tab in ["aire", "refri", "compu"]:
             page.click(f".eq [data-t={tab}]")
             for chip in page.locator(".chips button").all():
