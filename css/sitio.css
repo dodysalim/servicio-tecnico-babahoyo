@@ -50,7 +50,7 @@ section{padding-block:clamp(56px,7.5vw,104px)}
 .fa h2,.fa h3{font-size:19px}.fa article+article{margin-top:22px}
 .js .fa article+article{margin-top:0}.js .fa article:not(.v){display:none}.js .fa h3{display:none}
 .pay{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;margin:12px 0 16px}
-.pay b{font-size:42px;font-weight:850;font-stretch:112%;letter-spacing:-.04em;line-height:1}.pay b.t{font-size:23px;letter-spacing:-.02em}
+.pay b{font-size:42px;font-weight:850;font-stretch:112%;letter-spacing:-.04em;line-height:1}.pay b.t{max-width:7em;font-size:23px;letter-spacing:-.02em}
 .pay span{color:var(--soft);font-size:16px;line-height:1.35}
 @media(min-width:861px){.js .fa{min-height:300px}}
 @media(max-width:860px){.hero{padding-inline:0}.hero .w{grid-template-columns:minmax(0,1fr)}.head{padding-inline:20px}.hero h1{font-size:clamp(28px,8.8vw,48px)}.hero .in{font-size:17px;margin-top:10px}.pic{grid-column:1;grid-row:auto;min-height:0;height:clamp(210px,56vw,360px);margin-top:18px;border-radius:0}.pic figcaption{font-size:15px;padding:8px 14px}.scene{right:10px;bottom:10px;width:35%;padding:5px;border-width:3px}.dg{margin-top:0;border-radius:0}}
@@ -180,3 +180,5 @@ footer{background:var(--navy);color:#d6e6f0;padding-block:34px}footer .w{display
 .policy{max-width:760px;margin:0 auto;padding:44px 20px 80px}.policy h1{font-size:40px;margin:24px 0 10px}.policy h2{font-size:25px;margin:30px 0 8px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 .policy .acts{margin-top:24px}
+.dark .b{margin-top:20px}
+.ct dd a{display:inline-block;padding:5px 0}.mp a{display:inline-block;padding:5px 0}
