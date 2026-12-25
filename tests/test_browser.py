@@ -18,7 +18,7 @@ with sync_playwright() as p:
         page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
         page.route("https://*.supabase.co/**", fake)
         assert page.goto(url).ok
-        for path in ["", "datos/", "privacidad.html", "aires-acondicionados-babahoyo/", "refrigeradoras-babahoyo/", "computadoras-babahoyo/", "?equipo=refri"]:
+        for path in ["", "datos/", "privacidad.html", "aires-acondicionados-babahoyo/", "refrigeradoras-babahoyo/", "computadoras-babahoyo/", "portafolio-babahoyo/", "?equipo=refri"]:
             page.goto(url + path)
             for image in page.locator("img:visible").all():
                 image.scroll_into_view_if_needed()
@@ -26,6 +26,8 @@ with sync_playwright() as p:
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), path
             assert page.locator("h1").count() == 1
         page.goto(url)
+        # preventDefault en fotos
+        assert page.evaluate("!document.querySelector('.cmp img').dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true}))")
         for tab in ["aire", "refri", "compu"]:
             page.click(f".eq [data-t={tab}]")
             for chip in page.locator(".chips button").all():
