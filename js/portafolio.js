@@ -18,12 +18,31 @@ setTimeout(() => devs[0].setAttribute("aria-pressed", "true"), 700);
 
 /* Visor de trabajos */
 const thumbs = qa("[data-c]"), cases = qa(".cv article");
+let now = 0;
 function pick(id) {
   cases.forEach(a => { a.hidden = a.id !== id; });
   thumbs.forEach(b => b.setAttribute("aria-pressed", b.dataset.c === id));
+  now = cases.findIndex(a => a.id === id);
+  document.getElementById("num").textContent = (now + 1) + " de " + cases.length;
+  const strip = document.querySelector(".th"), t = thumbs[now];
+  strip.scrollTo({left: t.offsetLeft - (strip.clientWidth - t.offsetWidth) / 2});
 }
 thumbs.forEach(b => { b.onclick = () => pick(b.dataset.c); });
-document.querySelector(".th").hidden = false;
+const step = d => pick(cases[(now + d + cases.length) % cases.length].id);
+document.getElementById("ant").onclick = () => step(-1);
+document.getElementById("sig").onclick = () => step(1);
+document.querySelector(".th").hidden = document.querySelector(".ctl").hidden = false;
+const area = document.getElementById("trabajos");
+area.addEventListener("keydown", e => { if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); });
+let x0 = null, y0 = 0;
+const cv = document.querySelector(".cv");
+cv.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive: true});
+cv.addEventListener("touchend", e => {
+  if (x0 === null) return;
+  const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+  if (Math.abs(dx) > 55 && Math.abs(dx) > 2 * Math.abs(dy)) step(dx < 0 ? 1 : -1);
+  x0 = null;
+});
 function fromHash() {
   const id = location.hash.slice(1), ok = cases.some(a => a.id === id);
   pick(ok ? id : cases[0].id);
