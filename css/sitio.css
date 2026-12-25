@@ -193,3 +193,5 @@ footer{background:var(--navy);color:#d6e6f0;padding-block:34px}footer .w{display
 @media(max-width:860px){.dg2,.s2,.cz li,.dark .two:has(.pf){grid-template-columns:minmax(0,1fr)}.cz li{gap:14px}}
 @media(max-width:430px){.pf dt{border:0;padding-bottom:0}.pf dd{padding-top:2px;margin-bottom:0}}
 img,video{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+.pfl{margin-top:30px}
+@media(max-width:350px){.top .b svg{display:none}.logo small{display:none}.logo{font-size:16px}}

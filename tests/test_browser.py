@@ -18,7 +18,7 @@ with sync_playwright() as p:
         page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
         page.route("https://*.supabase.co/**", fake)
         assert page.goto(url).ok
-        for path in ["", "datos/", "privacidad.html", "aires-acondicionados-babahoyo/", "refrigeradoras-babahoyo/", "computadoras-babahoyo/", "?equipo=refri"]:
+        for path in ["", "datos/", "privacidad.html", "aires-acondicionados-babahoyo/", "refrigeradoras-babahoyo/", "computadoras-babahoyo/", "portafolio-babahoyo/", "?equipo=refri"]:
             page.goto(url + path)
             for image in page.locator("img:visible").all():
                 image.scroll_into_view_if_needed()
