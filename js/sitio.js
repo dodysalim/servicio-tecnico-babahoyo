@@ -47,7 +47,7 @@ const cmp = document.querySelector(".cmp");
 const cmpIn = cmp.querySelector("input");
 function syncCmp() {
   cmp.style.setProperty("--x", cmpIn.value + "%");
-  cmpIn.setAttribute("aria-valuetext", cmpIn.value + " por ciento, más vista sin hielo");
+  cmpIn.setAttribute("aria-valuetext", cmpIn.value + " % con hielo, " + (100 - cmpIn.value) + " % sin hielo");
 }
 cmpIn.oninput = syncCmp;
 syncCmp();

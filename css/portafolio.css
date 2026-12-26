@@ -28,7 +28,7 @@
 .ph .tx{position:relative;z-index:3;align-self:center;padding-bottom:40px}
 .ph h1{font-size:clamp(33px,4.4vw,58px);font-weight:850;font-stretch:118%;letter-spacing:-.035em;line-height:1}
 .ph .in{color:#cfe2ee}.ph .acts{margin-top:22px}
-.cap2{margin-top:24px;min-height:112px}.cap2 p{background:var(--navy2);border-radius:var(--r);padding:14px 18px;line-height:1.4}.cap2 b{display:block;font-size:19px}.cap2 a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--sky);text-underline-offset:4px}
+.cap2{margin-top:24px;min-height:112px}.cap2 p{background:var(--navy2);border-radius:var(--r);padding:14px 18px;line-height:1.4}.cap2 b{display:block;font-size:19px}.cap2 a{display:flex;align-items:center;min-height:44px;font-weight:700;color:var(--sky);text-underline-offset:4px}
 /* Cuarto con equipos que se abren */
 .room{position:relative;aspect-ratio:700/590;perspective:2400px;container-type:inline-size}
 .room:before{content:"";position:absolute;left:-60vw;right:-60vw;bottom:0;height:9%;background:#06121f}
