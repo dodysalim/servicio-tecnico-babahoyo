@@ -44,7 +44,13 @@ showType(VIEW[from] ? from : "aire");
 
 /* Antes y después */
 const cmp = document.querySelector(".cmp");
-cmp.querySelector("input").oninput = e => cmp.style.setProperty("--x", e.target.value + "%");
+const cmpIn = cmp.querySelector("input");
+function syncCmp() {
+  cmp.style.setProperty("--x", cmpIn.value + "%");
+  cmpIn.setAttribute("aria-valuetext", cmpIn.value + " por ciento, más vista sin hielo");
+}
+cmpIn.oninput = syncCmp;
+syncCmp();
 
 /* Precios que se suman */
 const boxes = qa(".pl input"), HOLA = "Hola Dody, quisiera agendar un servicio técnico.";
@@ -86,7 +92,8 @@ qa(".rl video").forEach(v => {
 });
 const reel = document.querySelector(".rl"), arrows = document.querySelector(".ar");
 arrows.hidden = false;
-qa("button", arrows).forEach((b, i) => b.onclick = () => reel.scrollBy({left: (i ? 1 : -1) * reel.clientWidth * .7, behavior: "smooth"}));
+const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+qa("button", arrows).forEach((b, i) => b.onclick = () => reel.scrollBy({left: (i ? 1 : -1) * reel.clientWidth * .7, behavior: quieto ? "auto" : "smooth"}));
 
 /* Publicaciones que se crean en Gestión privada */
 api("/rest/v1/frost_web?select=*&visible=eq.true").then(cards => {

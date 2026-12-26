@@ -14,7 +14,8 @@ devs.forEach(b => {
   };
 });
 caption("refri");
-setTimeout(() => devs[0].setAttribute("aria-pressed", "true"), 700);
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setTimeout(() => devs[0].setAttribute("aria-pressed", "true"), 700);
+else devs[0].setAttribute("aria-pressed", "true");
 
 /* Visor de trabajos */
 const thumbs = qa("[data-c]"), cases = qa(".cv article");
@@ -25,7 +26,7 @@ function pick(id) {
   now = cases.findIndex(a => a.id === id);
   document.getElementById("num").textContent = (now + 1) + " de " + cases.length;
   const strip = document.querySelector(".th"), t = thumbs[now];
-  strip.scrollTo({left: t.offsetLeft - (strip.clientWidth - t.offsetWidth) / 2});
+  strip.scrollTo({left: t.offsetLeft - (strip.clientWidth - t.offsetWidth) / 2, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
 }
 thumbs.forEach(b => { b.onclick = () => pick(b.dataset.c); });
 const step = d => pick(cases[(now + d + cases.length) % cases.length].id);
@@ -64,5 +65,11 @@ qa(".ft").forEach(f => show(f.querySelector("[data-p]").dataset.p));
 
 /* Con hielo y sin hielo */
 const cmp = document.querySelector(".cmp");
-cmp.querySelector("input").oninput = e => cmp.style.setProperty("--x", e.target.value + "%");
+const cmpIn = cmp.querySelector("input");
+function syncCmp() {
+  cmp.style.setProperty("--x", cmpIn.value + "%");
+  cmpIn.setAttribute("aria-valuetext", cmpIn.value + " por ciento, más vista sin hielo");
+}
+cmpIn.oninput = syncCmp;
+syncCmp();
 }
