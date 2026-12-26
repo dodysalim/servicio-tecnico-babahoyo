@@ -13,3 +13,5 @@ Ver docs/DESPLIEGUE.md y docs/DATOS_Y_SEGURIDAD.md.
 - `gestion.html`: panel privado (`js/gestion.js`). Los enlaces antiguos `/#panel` y los de recuperar contraseña redirigen aquí.
 
 Publicar siempre la carpeta completa: las fotos, tipografías y videos son archivos aparte.
+
+Asistente de IA con Claude y ChatGPT para la web y Messenger: ver docs/ASISTENTE_IA.md y docs/MESSENGER.md. Las claves de IA van solo en los secretos de Supabase.
