@@ -38,7 +38,7 @@ with sync_playwright() as p:
         page.click(".pl label:has-text('Carga de gas')")
         assert page.text_content("#total") == "Desde $60"
         page.click(".pl label:has-text('Vitrina')")
-        assert page.text_content("#total") == "Desde $60 + revisión"
+        assert page.text_content("#total") == "Desde $95"
         sent = unquote(page.get_attribute("#enviar", "href"))
         assert "Mantenimiento de split ($25)" in sent and "Carga de gas refrigerante (desde $35)" in sent and "593997982699" in sent
         page.click("#visita")
