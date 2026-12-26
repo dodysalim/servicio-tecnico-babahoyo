@@ -20,8 +20,8 @@ function showFault(a) {
   qa("button", chips).forEach(b => b.setAttribute("aria-pressed", b.dataset.f === a.dataset.f));
   hero.dataset.f = a.dataset.f;
   photos.forEach(i => { i.hidden = i.dataset.f !== a.dataset.f; if (!i.hidden) $("pie").textContent = i.dataset.c; });
-  led1.textContent = {"no-enfria": "31°", quemado: "--"}[a.dataset.f] || "22°";
-  led2.textContent = {"refri-no": "19°", hielo: "9°"}[a.dataset.f] || "4°";
+  if (led1) led1.textContent = {"no-enfria": "31°", quemado: "--"}[a.dataset.f] || "22°";
+  if (led2) led2.textContent = {"refri-no": "19°", hielo: "9°"}[a.dataset.f] || "4°";
 }
 function showType(t) {
   hero.dataset.t = t;
