@@ -7,7 +7,7 @@ Ver docs/DESPLIEGUE.md y docs/DATOS_Y_SEGURIDAD.md.
 
 
 ## Páginas
-- `index.html`: servicio técnico (estilos en `css/sitio.css`, funciones en `js/sitio.js`).
+- `index.html`: servicio técnico (estilos base en `css/sitio.css`, tema claro en `css/claro.css`, funciones en `js/sitio.js`).
 - `aires-acondicionados-babahoyo/`, `refrigeradoras-babahoyo/`, `computadoras-babahoyo/`: una página por servicio para Google.
 - `datos/index.html`: datos y software.
 - `gestion.html`: panel privado (`js/gestion.js`). Los enlaces antiguos `/#panel` y los de recuperar contraseña redirigen aquí.
